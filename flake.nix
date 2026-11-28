@@ -107,6 +107,7 @@
         preCommit = dk.preCommit {
           src = ./.;
           hooks = {
+            markdownlint-cli2.settings.configPath = "";
             nu-check.enable = true;
             prettier.enable = true;
             shellcheck.enable = true;
