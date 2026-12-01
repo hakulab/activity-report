@@ -37,7 +37,7 @@ Add the flake input and import the module:
 inputs.activity-report.url = "github:hakulab/activity-report";
 
 # In the Home Manager configuration
-imports = [ inputs.activity-report.homeModules.default ];
+imports = [ inputs.activity-report.homeManagerModules.default ];
 
 programs.activity-report.enable = true;
 ```
