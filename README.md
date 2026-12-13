@@ -27,7 +27,7 @@ nix profile install github:hakulab/activity-report
 
 The package wraps the command with `git` and `zstd`, so both are on its `PATH`. It covers `aarch64-darwin`, `aarch64-linux`, and `x86_64-linux`. Flakes must be enabled, as in `nix --extra-experimental-features 'nix-command flakes' run ...` on a stock install.
 
-The first run may ask to allow the project's Cachix cache. Declining is fine, since the package builds from cache.nixos.org. Nix configurations can also use `overlays.default` to add `activity-report` to their own package set.
+The first run may ask to allow the project's binary cache. Declining is fine, since the package builds from cache.nixos.org. Nix configurations can also use `overlays.default` to add `activity-report` to their own package set.
 
 ### Home Manager
 
