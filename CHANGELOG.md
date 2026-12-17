@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-12-17
+
+### Breaking changes
+
+- _(nix)_ Rename the `homeModules.default` flake output to `homeManagerModules.default`. Update Home Manager imports from `inputs.activity-report.homeModules.default` to `inputs.activity-report.homeManagerModules.default` ([#27](https://github.com/hakulab/activity-report/pull/27)).
+
+### Changed
+
+- _(flake)_ Follow `nixos-26.11` for the `nixpkgs` flake input ([#31](https://github.com/hakulab/activity-report/pull/31)).
+- Point package metadata, `digest` help links, and installation references to the `hakulab` GitHub organization ([#20](https://github.com/hakulab/activity-report/pull/20)).
+
+[0.3.0]: https://github.com/hakulab/activity-report/compare/v0.2.2...v0.3.0
+
 ## [0.2.2] - 2026-11-18
 
 ### Changed
