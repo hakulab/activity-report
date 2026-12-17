@@ -12,8 +12,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- _(nix)_ Switch the `nixConfig` binary cache from `https://hakula.cachix.org` to `https://cache.hakula.xyz` with its updated public key ([#38](https://github.com/hakulab/activity-report/pull/38)).
 - _(flake)_ Follow `nixos-26.11` for the `nixpkgs` flake input ([#31](https://github.com/hakulab/activity-report/pull/31)).
-- Point package metadata, `digest` help links, and installation references to the `hakulab` GitHub organization ([#20](https://github.com/hakulab/activity-report/pull/20)).
+- Point package metadata, `digest` help link, and installation references to the `hakulab` GitHub organization ([#20](https://github.com/hakulab/activity-report/pull/20)).
 
 [0.3.0]: https://github.com/hakulab/activity-report/compare/v0.2.2...v0.3.0
 
