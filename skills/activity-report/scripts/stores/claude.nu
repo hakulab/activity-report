@@ -107,10 +107,8 @@ export def sessions [cfg: record, since: datetime]: nothing -> list {
           {kind: "prompt", ts: $r.timestamp, text: ($r.attachment.prompt | content-text)}
         } else if $r.type == "user" {
           question $r
-        } else if $r.type == "assistant" {
-          if (reply $r) {
-            {kind: "reply", ts: $r.timestamp, text: ($r.message.content | content-text)}
-          }
+        } else if $r.type == "assistant" and (reply $r) {
+          {kind: "reply", ts: $r.timestamp, text: ($r.message.content | content-text)}
         }
 
         let model = if $r.type == "assistant" or $r.isCompactSummary? == true {

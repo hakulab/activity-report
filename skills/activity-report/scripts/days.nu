@@ -16,14 +16,13 @@ export def day [
   let prompts = ($credited | where ts >= $start and ts < $end)
   let entries = (
     $units
-    | transpose unit turns
-    | each {|unit|
-      let turns = ($unit.turns | where ts >= $start and ts < $end | sort-by ts)
+    | items {|unit, turns|
+      let turns = ($turns | where ts >= $start and ts < $end | sort-by ts)
       if ($turns | is-not-empty) {
         {
-          unit: $unit.unit
+          unit: $unit
           ts: $turns.0.ts
-          hours: ($prompts | where unit == $unit.unit | get hours | append 0 | math sum)
+          hours: ($prompts | where unit == $unit | get hours | append 0 | math sum)
           agent: ($turns | agent-hours $cfg)
         }
       }

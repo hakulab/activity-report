@@ -59,10 +59,8 @@ export def link []: list -> list {
 
           let unit = if $own != null {
             $"($s.transcript)#($own.ts | into int)"
-          } else if $anchor != null {
-            $anchor.unit
           } else {
-            $s.transcript
+            $anchor.unit? | default $s.transcript
           }
 
           $t | insert unit $unit
@@ -137,13 +135,11 @@ export def evidence [
   until: datetime
   excerpt_chars: int
 ]: record -> list<record> {
-  $in
-  | transpose unit turns
-  | each {|unit|
-    let prompt = ($credited | where unit == $unit.unit | first)
-    let owner = ($prompt.transcript? | default $unit.unit)
+  items {|unit, turns|
+    let prompt = ($credited | where unit == $unit | first)
+    let owner = ($prompt.transcript? | default $unit)
     let session = ($sessions | where transcript == $owner | first)
-    let recent = ($unit.turns | where ts >= $since and ts < $until | sort-by ts)
+    let recent = ($turns | where ts >= $since and ts < $until | sort-by ts)
     let origin = ($prompt | default $recent.0)
     let text = if $prompt != null {
       $prompt.text
@@ -152,7 +148,7 @@ export def evidence [
     }
     let turns = (
       $session.turns
-      | where unit == $unit.unit
+      | where unit == $unit
       | where {|t|
         ($t.ts >= $since and $t.ts < $until) or ($prompt != null and $t.ts == $prompt.ts)
       }

@@ -42,8 +42,7 @@ def read-transcript [file: string]: nothing -> list {
 # holds a prompt or model output, so a start with only a local command is dropped, and a turn with
 # neither reply nor model output ends where it started.
 def turns []: list -> list {
-  $in
-  | reverse
+  reverse
   | generate {|event, state: record = {
       reply: null
       answer: null
