@@ -49,7 +49,7 @@ def validate [config: record, schema: record, prefix: string, file: string]: not
     let default = if $prefix == "labels.projects" {
       []
     } else {
-      if $key not-in ($schema | columns) {
+      if $schema not-has $key {
         error make {msg: $"Unknown config key `($path)` in `($file)`"}
       }
       $schema | get $key
